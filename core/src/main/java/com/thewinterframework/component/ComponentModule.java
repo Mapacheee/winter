@@ -131,6 +131,10 @@ public final class ComponentModule extends AbstractProcessorModule {
   @Override
   public boolean onDisable(final WinterPlugin plugin) throws Exception {
     try {
+      // A failed injector cannot supply lifecycle arguments. Still close the executor below.
+      if (plugin.getInjector() == null) {
+        return true;
+      }
       Exception failure = null;
       try {
         componentManager.disableDecorators(plugin);
